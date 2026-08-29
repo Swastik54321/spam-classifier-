@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Signal / Spam &amp; Ham Message Scanner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="scan-line" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◈</span>
+      <span class="brand-name">SIGNAL</span>
+      <span class="brand-sub">message classifier</span>
+    </div>
+    <div class="status" id="apiStatus">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">checking engine…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <section class="panel input-panel">
+      <p class="eyebrow">01 — INPUT</p>
+      <h1>Drop a message in. We'll tell you if it's ham or spam.</h1>
+      <p class="subhead">Runs on a TF‑IDF + Naive Bayes model trained on labeled message text. Nothing is stored.</p>
+
+      <label class="field-label" for="messageInput">Message text</label>
+      <textarea
+        id="messageInput"
+        placeholder="e.g. Congratulations! You've won a $1000 gift card, click here to claim now."
+        rows="8"
+      ></textarea>
+
+      <div class="controls">
+        <button id="scanBtn" class="btn-primary">
+          <span id="scanBtnLabel">Scan message</span>
+        </button>
+        <button id="sampleSpamBtn" class="btn-ghost">Try spam sample</button>
+        <button id="sampleHamBtn" class="btn-ghost">Try ham sample</button>
+      </div>
+
+      <p class="error" id="errorMsg" hidden></p>
+    </section>
+
+    <section class="panel result-panel">
+      <p class="eyebrow">02 — VERDICT</p>
+
+      <div class="verdict-empty" id="verdictEmpty">
+        <div class="empty-glyph">◌</div>
+        <p>Scan a message to see the verdict here.</p>
+      </div>
+
+      <div class="verdict-result" id="verdictResult" hidden>
+        <div class="verdict-tag" id="verdictTag">HAM</div>
+        <p class="confidence-line">
+          Confidence: <span id="confidenceValue">0</span>%
+        </p>
+
+        <div class="meter">
+          <div class="meter-labels">
+            <span>HAM</span>
+            <span>SPAM</span>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill-ham" id="fillHam"></div>
+            <div class="meter-fill-spam" id="fillSpam"></div>
+            <div class="meter-marker" id="meterMarker"></div>
+          </div>
+          <div class="meter-values">
+            <span id="hamPct">0%</span>
+            <span id="spamPct">0%</span>
+          </div>
+        </div>
+
+        <div class="scanned-message">
+          <p class="field-label">Scanned text</p>
+          <p class="scanned-text" id="scannedText">—</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Backend: Flask + scikit-learn · Preprocessing: NLTK (tokenize, stopwords, lemmatize) · Features: TF‑IDF</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
